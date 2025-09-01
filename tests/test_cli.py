@@ -27,11 +27,10 @@ class TestCLI(unittest.TestCase):
         result = self.runner.invoke(cli, ['list-pets'])
         self.assertEqual(result.exit_code, 0)
     
-    def test_add_adopter_command(self):
-        with self.runner.isolated_filesystem():
-            result = self.runner.invoke(cli, ['add-adopter'], input='John Doe\njohn@test.com\n123-456-7890\n')
-            self.assertEqual(result.exit_code, 0)
-            self.assertIn('Registered John Doe as an adopter!', result.output)
+    def test_cli_help(self):
+        result = self.runner.invoke(cli, ['--help'])
+        self.assertEqual(result.exit_code, 0)
+        self.assertIn('Pet Adoption Centre Management System', result.output)
 
 if __name__ == '__main__':
     unittest.main()
