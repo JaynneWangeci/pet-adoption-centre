@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Main entry point for Pet Adoption Centre CLI"""
 
 from pet_adoption.cli import cli

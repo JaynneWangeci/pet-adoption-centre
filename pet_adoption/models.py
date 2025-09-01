@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine, Column, Integer, String, DateTime, ForeignKey, Boolean
-from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import sessionmaker, relationship
+from sqlalchemy.orm import declarative_base, sessionmaker, relationship
 from datetime import datetime
+import os
 
 Base = declarative_base()
 
@@ -38,6 +38,7 @@ class Adoption(Base):
     pet = relationship("Pet", back_populates="adoptions")
     adopter = relationship("Adopter", back_populates="adoptions")
 
-engine = create_engine('sqlite:///pet_adoption.db')
+DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///pet_adoption.db')
+engine = create_engine(DATABASE_URL)
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)
